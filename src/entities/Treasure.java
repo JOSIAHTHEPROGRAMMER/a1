@@ -7,8 +7,9 @@ import java.awt.geom.Rectangle2D;
 
 public class Treasure {
 
-    private int x, y, size;
-    private int hp, maxHp;
+    private final int x, y, size;
+    private int hp;
+    private final int maxHp;
     private boolean destroyed;
 
     public Treasure(int xPos, int yPos, int startHp) {

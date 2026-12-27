@@ -5,6 +5,7 @@ import static ui.screens.TextPainter.pixel;
 
 import entities.bullets.BulletType;
 import java.awt.*;
+import world.WaveManager;
 import world.WorldConfig;
 
 public class LevelCompleteScreen extends Screen {
@@ -41,7 +42,7 @@ public class LevelCompleteScreen extends Screen {
 
         g.setColor(new Color(180, 180, 180));
         drawCentred(g, "Next: Level " + (game.completedLevel() + 1)
-                + "  (Waves " + (game.wave() + 1) + "-" + (game.wave() + 3) + ")", 286);
+                + "  (Waves " + (game.wave() + 1) + "-" + (game.wave() + WaveManager.WAVES_PER_LEVEL) + ")", 286);
 
         next.draw(g, mouse);
         menu.draw(g, mouse);

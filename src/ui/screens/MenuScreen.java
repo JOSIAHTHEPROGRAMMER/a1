@@ -6,6 +6,7 @@ import static ui.screens.TextPainter.pixel;
 import java.awt.*;
 import save.SaveManager;
 import util.ImageManager;
+import world.WaveManager;
 import world.WorldConfig;
 
 public class MenuScreen extends Screen {
@@ -75,7 +76,7 @@ public class MenuScreen extends Screen {
     private void drawSaveInfo(Graphics2D g, SaveManager.SaveData save) {
         g.setFont(pixel(16));
         int nextWave = save.wave() + 1;
-        int level = save.wave() / 3 + 1;
+        int level = WaveManager.levelOf(nextWave);
         String info = "Saved: Wave " + nextWave + "  |  Score " + save.score() + "  |  Level " + level;
         int infoW = g.getFontMetrics().stringWidth(info) + 28;
         g.setColor(new Color(20, 14, 8, 215));

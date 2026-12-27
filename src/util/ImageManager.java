@@ -10,10 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
-/**
-   The ImageManager class manages the loading and processing of images.
-*/
-
+// Loads and copies images
 public final class ImageManager {
 
 	// sliced sprite sheets, so each one is only cut up once
@@ -43,7 +40,6 @@ public final class ImageManager {
 	}
 
 	// make a copy of the BufferedImage src
-
 	public static BufferedImage copyImage(BufferedImage src) {
 		if (src == null)
 			return null;

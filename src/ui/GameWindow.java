@@ -9,6 +9,7 @@ import java.awt.image.BufferedImage;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import javax.swing.*;
 import save.HighScoreManager;
 import save.SaveManager;
@@ -16,6 +17,7 @@ import ui.screens.*;
 import util.SoundManager;
 import world.BackgroundManager;
 import world.Mode;
+import world.WaveManager;
 import world.WorldConfig;
 
 public class GameWindow extends JFrame
@@ -23,6 +25,7 @@ public class GameWindow extends JFrame
 
     private static final int W = WorldConfig.VIEW_W;
     private static final int H = WorldConfig.VIEW_H;
+    private static final int FRAME_MS = 50;
 
     private volatile GameState state = GameState.MENU;
 
@@ -30,10 +33,8 @@ public class GameWindow extends JFrame
     private final Backdrop backdrop = new Backdrop();
     private final Point mouse = new Point(-1, -1);
 
-    private JPanel gameArea;
-    private BufferedImage offscreen;
-    private Thread gameThread;
-    private volatile boolean isRunning;
+    private final JPanel gameArea;
+    private final BufferedImage offscreen;
     private final Object gameLock = new Object(); // guards game state across threads
 
     private final SoundManager soundManager = SoundManager.getInstance();
@@ -64,6 +65,14 @@ public class GameWindow extends JFrame
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setIgnoreRepaint(true);
 
+        offscreen = new BufferedImage(W, H, BufferedImage.TYPE_INT_RGB);
+    }
+
+    // kept out of the constructor so nothing can reach a half built window
+    public void start() {
+        newSession(Mode.MEDIUM);
+        createScreens();
+
         addKeyListener(this);
         gameArea.addMouseListener(this);
         gameArea.addMouseMotionListener(this);
@@ -72,14 +81,7 @@ public class GameWindow extends JFrame
         setVisible(true);
         requestFocusInWindow();
 
-        offscreen = new BufferedImage(W, H, BufferedImage.TYPE_INT_RGB);
-        isRunning = true;
-        gameStarted = false;
-        newSession(Mode.MEDIUM);
-        createScreens();
-
-        gameThread = new Thread(this);
-        gameThread.start();
+        new Thread(this).start();
     }
 
     private void createScreens() {
@@ -108,13 +110,13 @@ public class GameWindow extends JFrame
     @Override
     public void run() {
         try {
-            while (isRunning) {
+            while (!Thread.currentThread().isInterrupted()) {
                 synchronized (gameLock) {
                     if (state == GameState.PLAYING)
                         gameUpdate();
                     gameRender();
                 }
-                Thread.sleep(50);
+                TimeUnit.MILLISECONDS.sleep(FRAME_MS);
             }
         } catch (InterruptedException ignored) {
         }
@@ -207,7 +209,7 @@ public class GameWindow extends JFrame
             saveManager.save(session.snapshot(wave));
             hudView.showMessage("Progress saved", new Color(150, 220, 255));
         }
-        if (wave > 0 && wave % 3 == 0) {
+        if (wave > 0 && wave % WaveManager.WAVES_PER_LEVEL == 0) {
             goTo(GameState.LEVEL_COMPLETE);
             gameStarted = false;
         } else {

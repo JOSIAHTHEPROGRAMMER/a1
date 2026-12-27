@@ -13,15 +13,14 @@ import world.WorldConfig;
 
 public class FireImp extends Monster {
 
-    private Image flyForwardLeftImage;
-    private Image flyForwardRightImage;
-    private Image flyBackwardLeftImage;
-    private Image flyBackwardRightImage;
-    private Image fireballImage;
+    private final Image flyForwardLeftImage;
+    private final Image flyForwardRightImage;
+    private final Image flyBackwardLeftImage;
+    private final Image flyBackwardRightImage;
+    private final Image fireballImage;
     private final ArrayList<Fireball> fireballs = new ArrayList<>();
 
-    // the imp cycles: walk to a spot → pace on the ground → rise → fly → descend →
-    // repeat
+    // the imp cycles: walk to a spot, pace, rise, fly, descend, repeat
     private enum Phase {
         WALKING_TO_STOP, GROUND_PACE, RISING, FLYING, DESCENDING
     }
@@ -71,8 +70,7 @@ public class FireImp extends Monster {
         deathLeftAnimation = Animation.fromFiles(false, "images/fire_imp/dead/fire_imp_left_dead_", 11, 100);
         deathRightAnimation = Animation.fromFiles(false, "images/fire_imp/dead/fire_imp_right_dead_", 11, 100);
 
-        // fly images are just reused walk frames — forward = frame 1, backward = frame
-        // 4
+        // fly images reuse walk frames, forward is frame 1 and backward is frame 4
         flyForwardLeftImage = ImageManager.loadImage("images/fire_imp/fire_imp_left_walk_1.png");
         flyForwardRightImage = ImageManager.loadImage("images/fire_imp/fire_imp_right_walk_1.png");
         flyBackwardLeftImage = ImageManager.loadImage("images/fire_imp/fire_imp_left_walk_4.png");

@@ -11,7 +11,7 @@ public class Shield {
     private static final int SHIELD_WIDTH = 30;
     private static final int SHIELD_HEIGHT = 60;
 
-    private Image shieldImage;
+    private final Image shieldImage;
     private int x, y;
     private boolean facingLeft;
 

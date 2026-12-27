@@ -7,7 +7,7 @@ import java.util.List;
 import javax.swing.JPanel;
 import world.WorldConfig;
 
-// Base class for bullets. It defines common properties and methods for all bullet types,
+// Base class for bullets
 public abstract class Bullet {
 
     protected JPanel panel;
@@ -98,10 +98,6 @@ public abstract class Bullet {
 
     public void deactivate() {
         active = false;
-    }
-
-    public int getDamage() {
-        return damage;
     }
 
     public Rectangle2D.Double getBoundingRectangle() {

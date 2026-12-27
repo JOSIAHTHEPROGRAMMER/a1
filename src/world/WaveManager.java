@@ -9,7 +9,7 @@ import java.util.Random;
 // Handles wave progression and unlocks
 public class WaveManager {
 
-    private static final int WAVES_PER_LEVEL = 3;
+    public static final int WAVES_PER_LEVEL = 3;
     private static final int MAX_LEVEL = 5;
     private static final int TOTAL_WAVES = WAVES_PER_LEVEL * MAX_LEVEL;
 
@@ -30,7 +30,11 @@ public class WaveManager {
     }
 
     public int getCurrentLevel() {
-        return Math.max(1, (currentWave + WAVES_PER_LEVEL - 1) / WAVES_PER_LEVEL);
+        return levelOf(currentWave);
+    }
+
+    public static int levelOf(int wave) {
+        return Math.max(1, (wave + WAVES_PER_LEVEL - 1) / WAVES_PER_LEVEL);
     }
 
     public boolean isFinished() {
@@ -53,11 +57,6 @@ public class WaveManager {
 
     public void setEndless(boolean endless) {
         this.endless = endless;
-    }
-
-    // Reset progression
-    public void reset() {
-        currentWave = 0;
     }
 
     // Jump to a specific wave

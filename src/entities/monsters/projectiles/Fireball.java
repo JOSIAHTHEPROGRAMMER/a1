@@ -8,7 +8,8 @@ import world.WorldConfig;
 
 public class Fireball {
 
-    private double x, y, dx, dy;
+    private double x, y;
+    private final double dx, dy;
     private final int width = 20, height = 20;
     private boolean active;
     private final Image image;

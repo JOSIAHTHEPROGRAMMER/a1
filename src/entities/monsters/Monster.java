@@ -15,7 +15,6 @@ import java.awt.image.BufferedImage;
 import java.util.List;
 import javax.swing.JPanel;
 import util.Animation;
-import util.ImageManager;
 import util.SoundManager;
 import world.SolidObjectManager;
 import world.WorldConfig;
@@ -540,16 +539,8 @@ public abstract class Monster {
         return electrocuted;
     }
 
-    public boolean isReadyToRemove() {
-        return readyToRemove;
-    }
-
     public boolean isDead() {
         return hp <= 0;
-    }
-
-    public int getHealth() {
-        return hp;
     }
 
     public int getX() {

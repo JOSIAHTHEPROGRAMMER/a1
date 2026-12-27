@@ -5,7 +5,7 @@ import java.awt.Image;
 import javax.swing.JFrame;
 import util.ImageManager;
 
-// Background class that handles the scrolling background image for the game. It manages two copies of the background image to create a seamless scrolling effect as the player moves left or right.
+// A scrolling layer, drawn twice side by side so it never runs out
 public class Background {
     private final Image bgImage;
     private final int drawW;

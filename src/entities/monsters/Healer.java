@@ -17,10 +17,10 @@ public class Healer extends Monster {
     private enum Phase { WALKING, CHARGING_STRONG, CHARGING_WEAK, LINGER, COOLDOWN, ROGUE }
     private Phase phase = Phase.WALKING;
 
-    private Animation strongHealAnimation;
-    private Animation weakHealAnimation;
-    private Animation strongHealLeftAnimation;
-    private Animation weakHealLeftAnimation;
+    private final Animation strongHealAnimation;
+    private final Animation weakHealAnimation;
+    private final Animation strongHealLeftAnimation;
+    private final Animation weakHealLeftAnimation;
 
     private int healCooldown = 0;
     private int lingerTimer = 0;

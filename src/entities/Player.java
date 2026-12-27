@@ -15,8 +15,8 @@ public class Player {
     private final JPanel panel;
     private int x;
     private int y;
-    private int width;
-    private int height;
+    private final int width;
+    private final int height;
 
     // Horizontal movement
     private float velocityX = 0f;
@@ -259,10 +259,6 @@ public class Player {
 
     public int getWidth() {
         return width;
-    }
-
-    public int getHeight() {
-        return height;
     }
 
     public Rectangle2D.Double getBoundingRectangle() {

@@ -4,7 +4,7 @@ import java.util.List;
 import javax.swing.JPanel;
 import entities.monsters.Monster;
 
-/** Basic Bullet - standard projectile with moderate damage. Key: 1 */
+// Standard shot, key 1
 public class BasicBullet extends AnimatedBullet {
     public BasicBullet(JPanel panel, int xPos, int yPos) {
         super(panel, xPos, yPos, "images/bullets/bullet.png", 8, 80);

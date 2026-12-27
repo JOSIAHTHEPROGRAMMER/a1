@@ -12,12 +12,13 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import world.Mode;
+import world.WaveManager;
 
 // Reads and writes the save file, one value per line
 public final class SaveManager {
 
     // wave is the last one finished, so Continue starts the one after it
-    public record SaveData(int wave, int score, int level, Mode mode,
+    public record SaveData(int wave, int score, Mode mode,
             int coins, int treasureHp, Set<DamagePack.Tier> upgrades) {
     }
 
@@ -30,7 +31,7 @@ public final class SaveManager {
             try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
                 pw.println(data.wave());
                 pw.println(data.score());
-                pw.println(data.level());
+                pw.println(WaveManager.levelOf(data.wave())); // not read back
                 pw.println(data.mode().name());
                 pw.println(data.coins());
                 pw.println(data.treasureHp());
@@ -48,7 +49,6 @@ public final class SaveManager {
             Mode mode = readMode(lines);
             return new SaveData(readInt(lines, 0),
                     readInt(lines, 1),
-                    readInt(lines, 2),
                     mode,
                     lines.size() > 4 ? readInt(lines, 4) : 0,
                     lines.size() > 5 ? readInt(lines, 5) : mode.treasureHp,

@@ -4,7 +4,7 @@ import java.awt.Image;
 import java.util.ArrayList;
 import java.util.List;
 
-// Animation class that manages a sequence of images (frames) and their timing for sprite animations.
+// Timed frames for a sprite animation
 public class Animation {
 
     private final List<AnimFrame> frames = new ArrayList<>();
@@ -42,10 +42,6 @@ public class Animation {
         animTime = 0;
         currFrameIndex = 0;
         startTime = System.currentTimeMillis();
-    }
-
-    public synchronized void stop() {
-        isActive = false;
     }
 
     public synchronized void update() {

@@ -116,8 +116,7 @@ public class GameSession {
 
     // finishedWaves is where Continue will carry on from
     public SaveManager.SaveData snapshot(int finishedWaves) {
-        int level = (finishedWaves + 2) / 3;
-        return new SaveManager.SaveData(finishedWaves, monstersKilled, level, mode,
+        return new SaveManager.SaveData(finishedWaves, monstersKilled, mode,
                 supplies.coins(), treasure.getHp(), supplies.upgrades());
     }
 
