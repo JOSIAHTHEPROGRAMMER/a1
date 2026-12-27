@@ -183,7 +183,9 @@ The codebase follows a layered object-oriented design with the Java sources orga
 
 **`app.GameApplication`** is the entry point. It instantiates `ui.GameWindow` and launches the game.
 
-**`ui.GameWindow`** is the central controller. It owns the game loop, entity collections, state transitions and double-buffered rendering, and passes input to the current screen.
+**`ui.GameWindow`** is the central controller. It owns the game loop, state transitions, saving and double-buffered rendering, and passes input to the current screen.
+
+**`game.GameSession`** is one run of the game and holds everything in the world. It hands the rules to `MonsterSpawner` (portal waves and sky drops), `Combat` (bullets, stomps and deaths) and `Supplies` (underground packs and coins).
 
 **`ui.screens`** holds one class per screen (menu, mode select, pause, settings and so on), all extending `Screen` and sharing the `Button` class. A screen reaches the game only through the `Game` interface.
 
@@ -201,7 +203,7 @@ The codebase follows a layered object-oriented design with the Java sources orga
 
 **`world.WaveManager`** drives level and wave progression, enemy unlocking, and bullet type availability.
 
-**`world.SolidObjectManager`** loads level geometry and provides platform collision data to the player and portal placement to the game window.
+**`world.SolidObjectManager`** loads level geometry and provides platform collision data to the player and portal placement to the spawner.
 
 **`world.BackgroundManager`** manages background layers with independent parallax factors for the surface environment.
 
@@ -216,11 +218,13 @@ app.GameApplication
     └── ui.GameWindow
             ├── ui.screens.Screen ──► ui.screens.Button
             ├── world.BackgroundManager ──► world.Background
-            ├── world.WaveManager ──► world.MonsterType ──► entities.monsters.Monster
-            ├── entities.Player ──► entities.bullets.BulletType
-            ├── entities.Treasure
-            ├── entities.bullets.Bullet ──► entities.bullets.AnimatedBullet ──► concrete bullets
-            └── util.Animation  ◄─ entities.monsters, entities.bullets.AnimatedBullet
+            └── game.GameSession
+                    ├── game.MonsterSpawner ──► world.MonsterType ──► entities.monsters.Monster
+                    ├── game.Combat ──► entities.bullets.Bullet ──► entities.bullets.AnimatedBullet ──► concrete bullets
+                    ├── game.Supplies ──► entities.HealthPack, entities.DamagePack
+                    ├── world.WaveManager
+                    ├── entities.Player ──► entities.bullets.BulletType
+                    └── entities.Treasure
 ```
 
 ---
@@ -261,6 +265,13 @@ project-root/
 │   │       ├── SettingsScreen.java
 │   │       ├── TextPainter.java
 │   │       └── VolumeControl.java
+│   ├── game/
+│   │   ├── Combat.java
+│   │   ├── GameSession.java
+│   │   ├── MonsterSpawner.java
+│   │   ├── Notifier.java
+│   │   ├── Outcome.java
+│   │   └── Supplies.java
 │   ├── save/
 │   │   ├── HighScoreManager.java
 │   │   └── SaveManager.java
