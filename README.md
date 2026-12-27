@@ -45,7 +45,7 @@ The game ships with nine enemy types, nine projectile types with distinct mechan
 | Contributor                                                 | Responsibilities                                                                                                                                                                                                             |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [**Adrian Deo**](https://github.com/Adrian-Deo)             | Controls and player mechanics, all bullet types and the `AnimatedBullet` class, bullet-monster interaction logic, underground background and pack system, UI buttons, `SolidObjectManager` level design, `GameWindow` rework |
-| [**Josiah Alexis**](https://github.com/JOSIAHTHEPROGRAMMER) | Player and monster animations, `WaveManager`, `BackgroundManager` parallax, `Treasure`, portals and fireballs, `Monster` abstract class, status effects (burn, freeze), original Assignment 1 codebase                       |
+| [**Josiah Alexis**](https://github.com/JOSIAHTHEPROGRAMMER) | Player and monster animations, `WaveManager`, `BackgroundManager` parallax, `Treasure`, portals and fireballs, `Monster` abstract class, status effects (burn, freeze), original Assignment 1 codebase, UI button art        |
 
 ---
 
@@ -237,7 +237,7 @@ project-root/
 │   └── PressStart2P-Regular.ttf
 ├── data/
 │   └── save.dat               Auto-generated after each wave
-├── images/                    Sprite sheets and game art assets
+├── images/                    Sprite sheets and game art, with button art in gui/
 ├── sounds/                    Sound effects and music
 ├── src/
 │   ├── app/
@@ -363,6 +363,19 @@ The game window opens at 960×540 pixels and is not resizable. All assets are lo
 ---
 
 ## Asset Credits
+
+### UI Button Art
+
+The buttons in `images/gui/` were made for this game by [**Josiah Alexis**](https://github.com/JOSIAHTHEPROGRAMMER). Some are reused across screens. If an image is missing, the game draws a plain text button in its place.
+
+| Screen | Buttons |
+| ------ | ------- |
+| Main menu | <img src="images/gui/start.png" alt="start" height="32"> <img src="images/gui/continue.png" alt="continue" height="32"> <img src="images/gui/rank.png" alt="rank" height="32"> <img src="images/gui/settings.png" alt="settings" height="32"> <img src="images/gui/exit.png" alt="exit" height="32"> |
+| Mode select | <img src="images/gui/easy.png" alt="easy" height="32"> <img src="images/gui/medium.png" alt="medium" height="32"> <img src="images/gui/hard.png" alt="hard" height="32"> <img src="images/gui/endless.png" alt="endless" height="32"> |
+| Pause menu | <img src="images/gui/resume.png" alt="resume" height="32"> <img src="images/gui/save.png" alt="save" height="32"> <img src="images/gui/menu.png" alt="menu" height="32"> |
+| Settings | <img src="images/gui/minus.png" alt="minus" height="32"> <img src="images/gui/plus.png" alt="plus" height="32"> <img src="images/gui/music.png" alt="music" height="32"> <img src="images/gui/no%20music.png" alt="no music" height="32"> <img src="images/gui/sound.png" alt="sound" height="32"> <img src="images/gui/no%20sound.png" alt="no sound" height="32"> |
+| Name entry | <img src="images/gui/submit.png" alt="submit" height="32"> |
+| Back button | <img src="images/gui/back.png" alt="back" height="32"> |
 
 ### Sprites
 
