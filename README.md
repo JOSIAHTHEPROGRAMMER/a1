@@ -36,7 +36,7 @@
 <img width="1192" height="662" alt="Image" src="https://github.com/user-attachments/assets/bf065601-c321-4da1-89e2-d654fcf78352" />
 The Last Stand is a 2D wave survival game built entirely in Java using Swing for rendering. Inspired by survival modes such as Terraria's Old One's Army, the player defends a central treasure chest against waves of monsters advancing from both sides of a scrolling battlefield. The core loop demands that the player read each enemy type, select the appropriate projectile, and manage positioning across both the surface and an underground zone.
 
-The game ships with nine enemy types, nine projectile types with distinct mechanics, a parallax scrolling surface environment, a procedurally decorated underground dungeon, portal-based enemy spawning, a coin economy tied to damage upgrades, four game modes, a top 10 leaderboard, adjustable audio, and a save/load system that persists progress between sessions.
+The game ships with nine enemy types, nine projectile types with distinct mechanics, a parallax scrolling surface environment, a procedurally decorated underground dungeon, portal-based enemy spawning, a coin economy tied to damage upgrades, four game modes, a top 10 leaderboard, adjustable audio, and a save/load system with autosave that persists progress between sessions.
 
 ---
 
@@ -144,7 +144,7 @@ Enemy spawning is portal-based. Monsters are placed in a queue and released one 
 
 From Level 3 onward, Split Slimes can fall from above the visible area onto the player's current camera position. The game checks for a drop more often as levels rise.
 
-Upon completing every third wave a `LEVEL_COMPLETE` screen appears, listing the current score, coins, and all bullet types unlocked so far. Progress is written to `data/save.dat` at this point. On the main menu a Continue button appears when a save file is present, allowing the player to resume from the last completed level. The save stores the wave, score, level and game mode. Coins and damage upgrades are not saved.
+Upon completing every third wave a `LEVEL_COMPLETE` screen appears, listing the current score, coins, and all bullet types unlocked so far. Progress is also saved automatically after every wave, and the pause screen has a Save button. On the main menu a Continue button appears when a save file is present. Continue starts from the beginning of the saved wave and keeps the mode, score, coins, treasure HP and damage upgrades.
 
 ---
 
@@ -171,7 +171,7 @@ Endless continues past wave 15. Waves get larger, and monster health and damage 
 ## Menus, Settings and Leaderboard
 
 - **Main menu:** Continue (when a save exists), Start Game, Exit, Ranks and Settings.
-- **Pause menu:** Resume, Settings, Main Menu and Exit.
+- **Pause menu:** Resume, Save, Settings, Main Menu and Exit.
 - **Settings:** separate music and sound effect volume, using the sliders or the `-` / `+` buttons. The mute buttons drop a slider to 0% and restore it when pressed again.
 - **Leaderboard:** the top 10 scores with names and dates. A qualifying score prompts for a name of up to 12 characters.
 
@@ -183,7 +183,9 @@ The codebase follows a layered object-oriented design with the Java sources orga
 
 **`app.GameApplication`** is the entry point. It instantiates `ui.GameWindow` and launches the game.
 
-**`ui.GameWindow`** is the central controller. It owns the game loop, entity collections, input handling, state transitions (`MENU`, `PLAYING`, `PAUSED`, `LEVEL_COMPLETE`, `GAME_OVER`, `WIN`, `NAME_ENTRY`, `LEADERBOARD`, `SETTINGS`, `MODE_SELECT`), double-buffered rendering, and camera tracking.
+**`ui.GameWindow`** is the central controller. It owns the game loop, entity collections, state transitions and double-buffered rendering, and passes input to the current screen.
+
+**`ui.screens`** holds one class per screen (menu, mode select, pause, settings and so on), all extending `Screen` and sharing the `Button` class. A screen reaches the game only through the `Game` interface.
 
 **`entities.monsters.Monster`** is the abstract monster base class. It runs the shared update, damage, death and drawing steps, and each monster overrides only what differs.
 
@@ -193,9 +195,9 @@ The codebase follows a layered object-oriented design with the Java sources orga
 
 **`fx`** holds the visual effects. `PixelFX` is the base for recolouring a frame and `SpriteFX` for one shot animations.
 
-**`ui.WorldRenderer`** and **`ui.Hud`** draw the world and the overlay. **`ui.Camera`** follows the player and **`ui.SaveManager`** reads and writes progress.
+**`ui.WorldRenderer`** and **`ui.Hud`** draw the world and the overlay. **`ui.Camera`** follows the player.
 
-**`ui.HighScoreManager`** stores and ranks high scores.
+**`save.SaveManager`** reads and writes progress and **`save.HighScoreManager`** stores and ranks high scores.
 
 **`world.WaveManager`** drives level and wave progression, enemy unlocking, and bullet type availability.
 
@@ -212,6 +214,7 @@ The class relationship can be visualized as:
 ```
 app.GameApplication
     └── ui.GameWindow
+            ├── ui.screens.Screen ──► ui.screens.Button
             ├── world.BackgroundManager ──► world.Background
             ├── world.WaveManager ──► world.MonsterType ──► entities.monsters.Monster
             ├── entities.Player ──► entities.bullets.BulletType
@@ -229,7 +232,7 @@ project-root/
 ├── fonts/
 │   └── PressStart2P-Regular.ttf
 ├── data/
-│   └── save.dat               Auto-generated on level completion
+│   └── save.dat               Auto-generated after each wave
 ├── images/                    Sprite sheets and game art assets
 ├── sounds/                    Sound effects and music
 ├── src/
@@ -238,12 +241,29 @@ project-root/
 │   ├── ui/
 │   │   ├── Camera.java
 │   │   ├── GameWindow.java
-│   │   ├── HighScoreManager.java
 │   │   ├── Hud.java
-│   │   ├── SaveManager.java
-│   │   ├── TextPainter.java
 │   │   ├── UndergroundTransition.java
-│   │   └── WorldRenderer.java
+│   │   ├── WorldRenderer.java
+│   │   └── screens/
+│   │       ├── Backdrop.java
+│   │       ├── Button.java
+│   │       ├── EndScreen.java
+│   │       ├── Game.java
+│   │       ├── GameState.java
+│   │       ├── LeaderboardScreen.java
+│   │       ├── LevelCompleteScreen.java
+│   │       ├── MenuScreen.java
+│   │       ├── ModeSelectScreen.java
+│   │       ├── NameEntryScreen.java
+│   │       ├── PauseScreen.java
+│   │       ├── PlayingScreen.java
+│   │       ├── Screen.java
+│   │       ├── SettingsScreen.java
+│   │       ├── TextPainter.java
+│   │       └── VolumeControl.java
+│   ├── save/
+│   │   ├── HighScoreManager.java
+│   │   └── SaveManager.java
 │   ├── world/
 │   │   ├── Background.java
 │   │   ├── BackgroundManager.java
@@ -327,7 +347,7 @@ java -cp out app.GameApplication
 
 The game window opens at 960×540 pixels and is not resizable. All assets are loaded relative to the working directory. If you see `Pixel font not loaded`, check that `fonts/PressStart2P-Regular.ttf` exists in the project root.
 
-**Save data** is written to `data/save.dat` automatically at the end of each level. Delete this file to clear saved progress.
+**Save data** is written to `data/save.dat` automatically after each wave, or at any time with the Save button on the pause screen. It keeps the mode, wave, score, coins, treasure HP and damage upgrades. Continue starts from the beginning of the saved wave. Delete this file to clear saved progress.
 
 ---
 

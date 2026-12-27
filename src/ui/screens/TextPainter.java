@@ -1,4 +1,4 @@
-package ui;
+package ui.screens;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -9,7 +9,7 @@ import java.io.File;
 import world.WorldConfig;
 
 // Fonts and text drawing shared by every screen
-final class TextPainter {
+public final class TextPainter {
 
     private static final Font PIXEL_FONT = loadPixelFont();
 
@@ -25,17 +25,17 @@ final class TextPainter {
         }
     }
 
-    static Font pixel(int size) {
+    public static Font pixel(int size) {
         return PIXEL_FONT.deriveFont((float) size);
     }
 
     // Clear bold font for text that has to be read during play
-    static Font hud(int size) {
+    public static Font hud(int size) {
         return new Font("SansSerif", Font.BOLD, size);
     }
 
     // Text with a dark drop shadow so it shows up on any background
-    static void drawShadowed(Graphics2D g, String text, int x, int y) {
+    public static void drawShadowed(Graphics2D g, String text, int x, int y) {
         Color color = g.getColor();
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g.setColor(Color.BLACK);
@@ -45,7 +45,7 @@ final class TextPainter {
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_OFF);
     }
 
-    static void drawCentred(Graphics2D g, String text, int y) {
+    public static void drawCentred(Graphics2D g, String text, int y) {
         FontMetrics fm = g.getFontMetrics();
         g.drawString(text, (WorldConfig.VIEW_W - fm.stringWidth(text)) / 2, y);
     }

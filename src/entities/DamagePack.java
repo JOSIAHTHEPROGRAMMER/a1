@@ -125,6 +125,15 @@ public class DamagePack extends Pickup {
         return isTaken();
     }
 
+    // for upgrades already paid for in a saved game
+    public void markPurchased() {
+        take();
+    }
+
+    public Tier getTier() {
+        return tier;
+    }
+
     public int getCost() {
         return cost;
     }

@@ -1,0 +1,5 @@
+package ui.screens;
+
+public enum GameState {
+    MENU, PLAYING, PAUSED, GAME_OVER, WIN, LEVEL_COMPLETE, NAME_ENTRY, LEADERBOARD, SETTINGS, MODE_SELECT
+}

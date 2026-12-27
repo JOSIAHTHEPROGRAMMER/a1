@@ -1,7 +1,7 @@
 package ui;
 
-import static ui.TextPainter.drawShadowed;
-import static ui.TextPainter.hud;
+import static ui.screens.TextPainter.drawShadowed;
+import static ui.screens.TextPainter.hud;
 
 import entities.DamagePack;
 import entities.HealthPack;
